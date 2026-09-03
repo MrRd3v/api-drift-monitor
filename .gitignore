@@ -1,0 +1,15 @@
+# Dependencias
+node_modules/
+
+# Secretos y variables de entorno (¡Crítico!)
+.env
+.env.*
+
+# Bases de datos locales
+dev.db
+dev.db-journal
+*.db
+
+# Archivos de compilación
+dist/
+build/

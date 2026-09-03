@@ -1,0 +1,9 @@
+{
+  "title": "Unknown Error",
+  "message": "Unknown Error",
+  "file": "unknown_file.ts",
+  "line": 0,
+  "function": "anonymous",
+  "stacktrace": [],
+  "timestamp": "2026-09-02T14:14:52.390Z"
+}

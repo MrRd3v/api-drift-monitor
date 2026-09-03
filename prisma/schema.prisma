@@ -1,0 +1,38 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id               String     @id @default(uuid())
+  email            String     @unique
+  apiKey           String     @unique
+  stripeCustomerId String?
+  subscriptionTier String     @default("FREE")
+  createdAt        DateTime   @default(now())
+  endpoints        Endpoint[]
+}
+
+model Endpoint {
+  id        String           @id @default(uuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  url       String
+  method    String
+  createdAt DateTime         @default(now())
+  snapshots SchemaSnapshot[]
+}
+
+model SchemaSnapshot {
+  id               String   @id @default(uuid())
+  endpointId       String
+  endpoint         Endpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+  payloadHash      String
+  schemaDefinition String
+  analysis         String?
+  createdAt        DateTime @default(now())
+}
