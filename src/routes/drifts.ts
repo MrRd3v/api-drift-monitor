@@ -9,6 +9,9 @@ driftsRouter.get("/", authenticateApiKey, async (req: Request, res: Response): P
   try {
     const snapshots = await prisma.schemaSnapshot.findMany({
       orderBy: { createdAt: "desc" },
+      include: {
+        endpoint: true
+      }
     });
     res.status(200).json(snapshots);
   } catch (error: any) {
