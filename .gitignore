@@ -3,13 +3,15 @@ node_modules/
 
 # Secretos y variables de entorno (¡Crítico!)
 .env
-.env.*
+.env.local
+.env.*.local
 
 # Bases de datos locales
 dev.db
 dev.db-journal
 *.db
 
-# Archivos de compilación
+# Archivos de compilación y sistema
 dist/
 build/
+.DS_Store

@@ -7,12 +7,8 @@ import crypto from "crypto";
 
 const prisma = new PrismaClient();
 const connection = new IORedis(
-  process.env.REDIS_URL || {
-    host: "localhost",
-    port: 6379,
-    maxRetriesPerRequest: null,
-  },
-  process.env.REDIS_URL ? { maxRetriesPerRequest: null } : undefined
+  process.env.REDIS_URL || "redis://localhost:6379",
+  { maxRetriesPerRequest: null }
 );
 
 export const endpointWorker = new Worker(
